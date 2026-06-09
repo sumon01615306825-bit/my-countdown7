@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কাউন্টডাউন টাইমার</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        #timer { font-size: 2em; margin-bottom: 20px; }
+        input { padding: 10px; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <h1>কাউন্টডাউন টাইমার</h1>
+    <div id="timer">00 দিন 00 ঘন্টা 00 মিনিট 00 সেকেন্ড</div>
+    
+    <label for="targetDate">বিশেষ তারিখ নির্বাচন করুন:</label><br><br>
+    <input type="datetime-local" id="targetDate">
+
+    <script>
+        function updateCountdown() {
+            const targetDateInput = document.getElementById("targetDate").value;
+            if (!targetDateInput) return;
+
+            const targetDate = new Date(targetDateInput).getTime();
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("timer").innerHTML = "সময় শেষ!";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").innerHTML = `${days} দিন ${hours} ঘন্টা ${minutes} মিনিট ${seconds} সেকেন্ড`;
+        }
+
+        setInterval(updateCountdown, 1000);
+    </script>
